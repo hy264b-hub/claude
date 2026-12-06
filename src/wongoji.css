@@ -500,7 +500,7 @@ body.no-tokenCount #chat .mes .ch_name::after {
 }
 
 #chat .mes .mes_button,
-#chat .mes .extraMesButtons > div {
+#chat .mes .extraMesButtons > * {
     color: var(--wg-ink);
     filter: none;
     opacity: 0.35;
@@ -509,7 +509,7 @@ body.no-tokenCount #chat .mes .ch_name::after {
 }
 
 #chat .mes .mes_button:hover,
-#chat .mes .extraMesButtons > div:hover {
+#chat .mes .extraMesButtons > *:hover {
     opacity: 1;
 }
 
@@ -1882,6 +1882,8 @@ body.hideChatAvatars #chat .mes .avatar::after {
     [ch_name*="x" i],
     [ch_name*="y" i],
     [ch_name*="z" i]) .ch_name > .flex-container > .flex-container > .name_text {
+    --wg-name-fs: calc(var(--wg-cell) * .66);
+    --wg-name-ff: var(--wg-title), Georgia, serif;
     box-sizing: border-box;
     align-self: stretch;
     width: 100%;
@@ -2196,7 +2198,7 @@ body.hideChatAvatars #chat .mes .ch_name > .flex-container > .flex-container > .
     padding: 2px;
 }
 
-#chat .mes .mes_buttons .extraMesButtons > div,
+#chat .mes .mes_buttons .extraMesButtons > *,
 #chat .mes .mes_buttons > .mes_button {
     flex: none;
 }
@@ -3036,4 +3038,104 @@ body #toast-container.toast-bottom-center > div.toast {
 #chat .mes[is_system="true"] .tokenCounterDisplay:empty::before,
 body.no-tokenCount #chat .mes[is_system="true"] .ch_name::after {
     content: '\f6e2\00A0' var(--wg-paper-label);
+}
+
+/* ======================================================================
+   이름 칸 고정 — 기기(아이패드·폰·PC)나 다른 확장·글꼴 대체가 이름 줄의
+   글자 크기·줄 높이를 바꿔도 이름 한 줄 = 원고지 한 줄(칸 + 틈)을 지킵니다.
+   한자 이름이 웹 글꼴 없이 그려질 때도 명조 계열로 떨어지게 합니다.
+   ====================================================================== */
+#chat .mes .ch_name > .flex-container > .flex-container {
+    --wg-name-fs: var(--wg-cell-font);
+    --wg-name-ff: 'WG Cell Space', 'WG Cell Emoji', 'Noto Serif KR', 'Noto Serif CJK KR', 'Noto Serif CJK JP',
+        'Nanum Myeongjo', 'AppleMyungjo', 'Hiragino Mincho ProN', 'Songti SC', 'Batang', serif;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    min-height: calc(var(--wg-pitch) * 2 + var(--wg-gap) + 2px);
+}
+
+#chat .mes .ch_name > .flex-container > .flex-container > .name_text {
+    min-height: var(--wg-pitch);
+    font-family: var(--wg-name-ff) !important;
+    font-size: var(--wg-name-fs) !important;
+    font-style: normal !important;
+    line-height: var(--wg-pitch) !important;
+}
+
+#chat .mes .ch_name > .flex-container > .flex-container > .name_text :not(i, svg, img, [class*="fa-"]) {
+    font: inherit !important;
+    letter-spacing: inherit !important;
+    vertical-align: baseline;
+}
+
+/* ======================================================================
+   확장 기능 호환 — 확장이 메시지 안에 끼워 넣은 배지·버튼·패널은
+   빈 칸(사진 아래 좁은 칸 등)에 끼어들지 않고 본문 아래 줄에 본문 폭으로 놓입니다.
+   SillyTavern 기본 요소는 모두 제외하므로 기존 화면은 그대로입니다.
+   ====================================================================== */
+#chat .mes {
+    --wg-ext-l: var(--wg-measure);
+    --wg-ext-r: var(--wg-measure);
+}
+
+@media (max-width: 600px) {
+#chat .mes {
+    --wg-ext-l: 30px;
+    --wg-ext-r: 8px;
+}
+#chat .mes[is_user="true"] {
+    --wg-ext-l: 8px;
+    --wg-ext-r: 30px;
+}
+}
+
+#chat .mes .mes_block > :not(.ch_name, .mes_reasoning_details, .mes_text, .mes_media_wrapper, .mes_file_wrapper, .mes_bias, script, style, template),
+#chat .mes > :not(.for_checkbox, .del_checkbox, .mesAvatarWrapper, .swipe_left, .mes_block, .swipeRightBlock, script, style, template),
+#chat .mes .mesAvatarWrapper > :not(.avatar, .mesIDDisplay, .mes_timer, .tokenCounterDisplay, script, style, template),
+#chat .mes .ch_name > :not(.flex-container, .mes_buttons, .mes_edit_buttons, script, style, template),
+#chat .mes .ch_name > .flex-container > :not(.flex-container, script, style, template) {
+    --wg-ext: 1;
+    grid-column: 1 / -1;
+    grid-row: 8;
+    justify-self: start;
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: calc(100% - var(--wg-ext-l) - var(--wg-ext-r));
+    margin-left: var(--wg-ext-l);
+    margin-right: var(--wg-ext-r);
+}
+
+#chat .mes[is_user="true"] .mes_block > :not(.ch_name, .mes_reasoning_details, .mes_text, .mes_media_wrapper, .mes_file_wrapper, .mes_bias, script, style, template),
+#chat .mes[is_user="true"] > :not(.for_checkbox, .del_checkbox, .mesAvatarWrapper, .swipe_left, .mes_block, .swipeRightBlock, script, style, template),
+#chat .mes[is_user="true"] .mesAvatarWrapper > :not(.avatar, .mesIDDisplay, .mes_timer, .tokenCounterDisplay, script, style, template),
+#chat .mes[is_user="true"] .ch_name > :not(.flex-container, .mes_buttons, .mes_edit_buttons, script, style, template),
+#chat .mes[is_user="true"] .ch_name > .flex-container > :not(.flex-container, script, style, template) {
+    justify-self: end;
+}
+
+/* 같은 곳에 여러 개면 한 줄씩 아래로 */
+#chat .mes .mes_block > :not(.ch_name, .mes_reasoning_details, .mes_text, .mes_media_wrapper, .mes_file_wrapper, .mes_bias, script, style, template)
+    ~ :not(.ch_name, .mes_reasoning_details, .mes_text, .mes_media_wrapper, .mes_file_wrapper, .mes_bias, script, style, template) {
+    grid-row: 9;
+}
+
+#chat .mes .mes_block > :not(.ch_name, .mes_reasoning_details, .mes_text, .mes_media_wrapper, .mes_file_wrapper, .mes_bias, script, style, template)
+    ~ :not(.ch_name, .mes_reasoning_details, .mes_text, .mes_media_wrapper, .mes_file_wrapper, .mes_bias, script, style, template)
+    ~ :not(.ch_name, .mes_reasoning_details, .mes_text, .mes_media_wrapper, .mes_file_wrapper, .mes_bias, script, style, template) {
+    grid-row: 10;
+}
+
+#chat .mes > :not(.for_checkbox, .del_checkbox, .mesAvatarWrapper, .swipe_left, .mes_block, .swipeRightBlock, script, style, template) {
+    grid-row: 11;
+}
+
+#chat .mes > :not(.for_checkbox, .del_checkbox, .mesAvatarWrapper, .swipe_left, .mes_block, .swipeRightBlock, script, style, template)
+    ~ :not(.for_checkbox, .del_checkbox, .mesAvatarWrapper, .swipe_left, .mes_block, .swipeRightBlock, script, style, template) {
+    grid-row: 12;
+}
+
+#chat .mes .mesAvatarWrapper > :not(.avatar, .mesIDDisplay, .mes_timer, .tokenCounterDisplay, script, style, template),
+#chat .mes .ch_name > :not(.flex-container, .mes_buttons, .mes_edit_buttons, script, style, template),
+#chat .mes .ch_name > .flex-container > :not(.flex-container, script, style, template) {
+    grid-row: 13;
 }
