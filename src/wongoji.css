@@ -715,6 +715,11 @@ body.no-tokenCount #chat .mes .ch_name::after {
     padding: 0;
 }
 
+/* 폰 너비에서 유저 본문 옆 'REPLY' 자리 여백이 편집창에 남지 않게 — 캐릭터 편집창과 같은 폭 */
+#chat .mes[is_user="true"] .mes_text:has(.edit_textarea) {
+    padding: 0;
+}
+
 #chat .mes .edit_textarea {
     margin: 0;
     padding: 12px var(--wg-measure);
