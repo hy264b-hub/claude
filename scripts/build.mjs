@@ -31,7 +31,7 @@ const theme = {
     shadow_width: 0,
     border_color: 'rgba(28, 30, 33, 0.16)',
     font_scale: 0.8,
-    fast_ui_mode: false,
+    fast_ui_mode: true,
     waifuMode: false,
     avatar_style: 1,
     chat_display: 0,
@@ -49,7 +49,7 @@ const theme = {
     hotswap_enabled: true,
     custom_css: css,
     bogus_folders: false,
-    reduced_motion: false,
+    reduced_motion: true,
     compact_input_area: false,
     show_swipe_num_all_messages: false,
 };
