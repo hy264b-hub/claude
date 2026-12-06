@@ -86,24 +86,14 @@ const tinted = Object.entries({ Beige: TINTS.beige, Sky: TINTS.sky }).map(([labe
     return t;
 });
 const editions = [theme, dark, ...tinted];
-// 이름 끝에 버전을 붙이지 않는 판 — 이름이 늘 같으므로 고칠 때마다 파일을 덮어씁니다
-const UNVERSIONED = new Set(['Beige', 'Sky']);
-
 // 판마다 지금 파일과 비교해, 내용이 바뀐 판만 버전을 올려 새 이름으로 씁니다
 const themesDir = new URL('themes/', root);
 const files = (await readdir(themesDir)).filter(f => f.startsWith(NAME));
 const body = t => JSON.stringify({ ...t, name: '' });
 for (const t of editions) {
     const label = t.name;
-    if (UNVERSIONED.has(label)) {
-        t.name = `${NAME} ${label}`;
-        for (const f of files.filter(f => f.startsWith(`${NAME} ${label} v`))) await unlink(new URL(f, themesDir));
-        delete versions[label];
-        const out = new URL(`${t.name}.json`, themesDir);
-        await writeFile(out, JSON.stringify(t, null, 4) + '\n');
-        console.log(`built ${decodeURIComponent(out.pathname)}`);
-        continue;
-    }
+    // 예전에 버전 없이 냈던 이름(베이지·연하늘 첫 판)은 지웁니다
+    if (files.includes(`${NAME} ${label}.json`)) await unlink(new URL(`${NAME} ${label}.json`, themesDir));
     const prefix = `${NAME} ${label} v`;
     const old = files.find(f => f.startsWith(prefix));
     let version = versions[label] ?? '1.00';
