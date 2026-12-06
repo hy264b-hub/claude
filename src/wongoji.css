@@ -2883,9 +2883,13 @@ body.hideChatAvatars #chat .mes {
     box-shadow: none !important;
     outline: none;
     background-color: var(--wg-paper);
-    background-image: repeating-linear-gradient(to bottom,
-        transparent 0 calc(var(--wg-edit-lh) - 1px),
-        var(--wg-print-faint) calc(var(--wg-edit-lh) - 1px) var(--wg-edit-lh));
+    /* 줄 한 칸을 타일 하나로 그려 반복합니다. 긴 반복 그라데이션은 고해상도 폰(갤럭시 등)에서
+       줄 간격이 소수점 픽셀이면 몇 줄씩 사라지거나 두꺼워집니다. */
+    background-image: linear-gradient(to bottom,
+        transparent calc(100% - 1px),
+        var(--wg-print-faint) calc(100% - 1px));
+    background-size: 100% var(--wg-edit-lh);
+    background-repeat: repeat-y;
     background-position: 0 12px;
     background-attachment: local;
     line-height: var(--wg-edit-lh);
@@ -2894,6 +2898,13 @@ body.hideChatAvatars #chat .mes {
 
 #chat .mes .edit_textarea:focus {
     border-color: var(--wg-ink-soft);
+}
+
+/* 줄 간격을 정수 픽셀로 — 글자 줄과 밑줄이 같은 픽셀 격자에 떨어지게 합니다 */
+@supports (line-height: round(1.9em, 1px)) {
+#chat .mes .edit_textarea {
+    --wg-edit-lh: round(1.9em, 1px);
+}
 }
 
 #chat .mes[is_user="true"] .edit_textarea:focus {
