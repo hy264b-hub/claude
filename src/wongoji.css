@@ -2493,7 +2493,7 @@ body.hideChatAvatars #chat .mes {
     --wg-lh: calc(var(--wg-text) * 1.85);
     font-size: var(--wg-text);
     line-height: var(--wg-lh);
-    font-family: var(--wg-body-font, var(--wg-serif));
+    font-family: var(--wg-body-font, var(--wg-serif)), var(--wg-cjk-serif), serif;
 }
 
 #chat .mes .mes_text > p:first-child::first-letter {
@@ -2502,7 +2502,7 @@ body.hideChatAvatars #chat .mes {
         repeating-linear-gradient(to right, var(--wg-print-line) 0 2px, transparent 2px 5px) center / 100% 1px no-repeat,
         repeating-linear-gradient(to bottom, var(--wg-print-line) 0 2px, transparent 2px 5px) center / 1px 100% no-repeat,
         var(--wg-paper);
-    font-family: var(--wg-body-font, var(--wg-serif));
+    font-family: var(--wg-body-font, var(--wg-serif)), var(--wg-cjk-serif), serif;
 }
 
 :root:is([style*="--wg-dropcap-mode: off;"], [style*="--wg-dropcap-mode:off;"]) #chat .mes .mes_text > p:first-child::first-letter {
@@ -2627,7 +2627,7 @@ body.hideChatAvatars #chat .mes {
     --wg-tilt: -4deg;
     --wg-dropcap-mode: on;
     --wg-body-scale: 100;
-    --wg-body-font: 'Gowun Batang', 'Nanum Myeongjo', 'Noto Serif KR', serif;
+    --wg-body-font: 'Gowun Batang', 'Nanum Myeongjo', 'Noto Serif KR', var(--wg-cjk-serif), serif;
     --wg-archive-decoration-mode: ornate;
     --custom-theme-style-inputs: [
   {
@@ -2691,19 +2691,19 @@ body.hideChatAvatars #chat .mes {
     "type": "select",
     "varId": "wg-body-font",
     "displayText": "채팅 본문 글꼴",
-    "default": "'Gowun Batang', 'Nanum Myeongjo', 'Noto Serif KR', serif",
+    "default": "'Gowun Batang', 'Nanum Myeongjo', 'Noto Serif KR', var(--wg-cjk-serif), serif",
     "options": [
       {
         "label": "고운바탕 · 기본",
-        "value": "'Gowun Batang', 'Nanum Myeongjo', 'Noto Serif KR', serif"
+        "value": "'Gowun Batang', 'Nanum Myeongjo', 'Noto Serif KR', var(--wg-cjk-serif), serif"
       },
       {
         "label": "나눔명조",
-        "value": "'Nanum Myeongjo', 'Noto Serif KR', serif"
+        "value": "'Nanum Myeongjo', 'Noto Serif KR', var(--wg-cjk-serif), serif"
       },
       {
         "label": "본명조 · Noto Serif KR",
-        "value": "'Noto Serif KR', 'Nanum Myeongjo', serif"
+        "value": "'Noto Serif KR', 'Nanum Myeongjo', var(--wg-cjk-serif), serif"
       },
       {
         "label": "기본 고딕 · 기기 글꼴",
@@ -2764,9 +2764,11 @@ body.hideChatAvatars #chat .mes {
     --wg-caption-char: '花樣年華';
     --wg-caption-user: '雪泥鴻爪';
     --wg-paper-label: '原稿用紙';
-    --wg-serif: 'Gowun Batang', 'Nanum Myeongjo', 'Noto Serif KR', serif;
-    --wg-title: 'Nanum Myeongjo', 'Noto Serif KR', 'Gowun Batang', serif;
-    --wg-hanja: 'Noto Serif KR', 'Nanum Myeongjo', serif;
+    /* 웹 글꼴에 없는 글자(중국어 간체 등)는 기기에 이미 있는 명조로 — 내려받는 글꼴 없음 */
+    --wg-cjk-serif: 'AppleMyungjo', 'Hiragino Mincho ProN', 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', 'SimSun', 'Batang';
+    --wg-serif: 'Gowun Batang', 'Nanum Myeongjo', 'Noto Serif KR', var(--wg-cjk-serif), serif;
+    --wg-title: 'Nanum Myeongjo', 'Noto Serif KR', 'Gowun Batang', var(--wg-cjk-serif), serif;
+    --wg-hanja: 'Noto Serif KR', 'Nanum Myeongjo', var(--wg-cjk-serif), serif;
     --wg-mono: 'IBM Plex Mono', 'D2Coding', ui-monospace, monospace;
     --wg-measure: clamp(14px, 6%, 44px);
     --wg-spine-char: 'MANUSCRIPT \00B7  原稿';
@@ -2792,7 +2794,7 @@ body.hideChatAvatars #chat .mes {
     --wg-pol-h: calc(var(--wg-photo) + var(--wg-frame) + var(--wg-chin));
     --wg-band-far: var(--wg-side);
     --wg-cell-font: calc(var(--wg-cell) * 0.75);
-    --wg-cell-family: 'Nanum Myeongjo', 'Noto Serif KR', serif;
+    --wg-cell-family: 'Nanum Myeongjo', 'Noto Serif KR', var(--wg-cjk-serif), serif;
     --wg-resting-art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2094%2040%22%3E%3Cdefs%3E%3Cg%20id%3D%22swallow%22%3E%3Cpath%20fill%3D%22%23eef0f1%22%20d%3D%22M22%2018C16%2014%207%2013%201%205C8%207%2017%206%2023%2013C24%208%2027%203%2034%200C33%208%2031%2014%2027%2018L30%2019L27%2020C24%2023%2022%2022%2019%2023L11%2029L14%2022L8%2021L18%2019Z%22%20stroke%3D%22%2348545d%22%20stroke-width%3D%22.7%22%20stroke-linejoin%3D%22round%22%20%2F%3E%3Cpath%20d%3D%22M8%208Q16%2010%2020%2015M31%205Q26%2011%2025%2016%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.65%22%20opacity%3D%22.65%22%20%2F%3E%3Cg%20clip-path%3D%22url%28%23wing-engraving%29%22%20fill%3D%22none%22%20stroke%3D%22%2366747d%22%20stroke-width%3D%22.48%22%20opacity%3D%22.85%22%3E%3Cpath%20d%3D%22M4.0%206.0Q10.0%2013.0%2023%2018%22%20%2F%3E%3Cpath%20d%3D%22M6.1%206.8Q11.8%2013.6%2023%2018%22%20%2F%3E%3Cpath%20d%3D%22M8.2%207.5Q13.6%2014.1%2023%2018%22%20%2F%3E%3Cpath%20d%3D%22M10.3%208.2Q15.4%2014.7%2023%2018%22%20%2F%3E%3Cpath%20d%3D%22M12.4%209.0Q17.2%2015.2%2023%2018%22%20%2F%3E%3Cpath%20d%3D%22M14.5%209.8Q19.0%2015.8%2023%2018%22%20%2F%3E%3Cpath%20d%3D%22M16.6%2010.5Q20.8%2016.3%2023%2018%22%20%2F%3E%3Cpath%20d%3D%22M18.7%2011.2Q22.6%2016.9%2023%2018%22%20%2F%3E%3Cpath%20d%3D%22M20.8%2012.0Q24.4%2017.4%2023%2018%22%20%2F%3E%3Cpath%20d%3D%22M27.0%205.0Q27.0%2012%2024%2018%22%20%2F%3E%3Cpath%20d%3D%22M28.1%205.2Q27.6%2012%2024%2018%22%20%2F%3E%3Cpath%20d%3D%22M29.2%205.4Q28.3%2012%2024%2018%22%20%2F%3E%3Cpath%20d%3D%22M30.3%205.6Q28.9%2012%2024%2018%22%20%2F%3E%3Cpath%20d%3D%22M31.4%205.8Q29.6%2012%2024%2018%22%20%2F%3E%3Cpath%20d%3D%22M32.5%206.0Q30.2%2012%2024%2018%22%20%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M18%2019Q23%2016%2027%2018L30%2019L27%2020Q23%2023%2019%2023L11%2029L15%2022L9%2021Z%22%20fill%3D%22%234d5962%22%20%2F%3E%3C%2Fg%3E%3CclipPath%20id%3D%22wing-engraving%22%3E%3Cpath%20d%3D%22M22%2018C16%2014%207%2013%201%205C8%207%2017%206%2023%2013C24%208%2027%203%2034%200C33%208%2031%2014%2027%2018L30%2019L27%2020C24%2023%2022%2022%2019%2023L11%2029L14%2022L8%2021L18%2019Z%22%20%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%0A%3Cpath%20d%3D%22M4%2027C16%2033%2025%2033%2028%2026C31%2019%2021%2017%2020%2024C19%2031%2037%2029%2049%2020%22%20fill%3D%22none%22%20stroke%3D%22%235d6870%22%20stroke-width%3D%22.9%22%20stroke-dasharray%3D%22.25%202.5%22%20stroke-linecap%3D%22round%22%20%2F%3E%0A%3Cuse%20href%3D%22%23swallow%22%20transform%3D%22translate%2852%204%29%20scale%28.92%29%20rotate%286%2020%2015%29%22%20%2F%3E%3C%2Fsvg%3E");
     --wg-bud-art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2082%2028%22%3E%3Cdefs%3E%3Cpattern%20id%3D%22petal-ink%22%20width%3D%222.6%22%20height%3D%222.6%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%28-24%29%22%3E%3Crect%20width%3D%222.6%22%20height%3D%222.6%22%20fill%3D%22%23fafbfb%22%20%2F%3E%3Cpath%20d%3D%22M0%200V2.6%22%20stroke%3D%22%2378858e%22%20stroke-width%3D%22.28%22%20opacity%3D%22.35%22%20%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%0A%3Cg%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%0A%3Cpath%20d%3D%22M43%2015C36%207%2031%209%2026%2014S15%2021%209%2014Q6%2011%202%2012%22%20fill%3D%22none%22%20stroke%3D%22%235d6870%22%20stroke-width%3D%22.65%22%20stroke-dasharray%3D%22.25%201.8%22%20%2F%3E%0A%3Cg%20transform%3D%22translate%2844%200%29%22%3E%3Cg%20transform%3D%22translate%280%202%29%20scale%28.9%29%22%3E%3Cpath%20d%3D%22M14.25%2013.19C17.61%2016.07%2022.00%2014.05%2021.42%2012.44L20.34%2011.67L20.93%2010.48C20.69%208.79%2015.86%209.06%2014.25%2013.19Z%20M13.68%2014.59C11.98%2018.68%2015.26%2022.23%2016.61%2021.18L17.01%2019.92L18.32%2020.11C19.85%2019.36%2018.10%2014.85%2013.68%2014.59Z%20M12.17%2014.49C7.76%2014.13%205.40%2018.35%206.81%2019.31L8.14%2019.30L8.36%2020.61C9.55%2021.83%2013.29%2018.77%2012.17%2014.49Z%20M11.80%2013.02C10.78%208.71%206.04%207.77%205.56%209.41L5.98%2010.66L4.81%2011.28C4.01%2012.79%208.08%2015.41%2011.80%2013.02Z%20M13.09%2012.21C16.87%209.91%2016.30%205.11%2014.60%205.16L13.53%205.95L12.58%205.02C10.90%204.73%209.67%209.41%2013.09%2012.21Z%22%20fill%3D%22url%28%23petal-ink%29%22%20stroke%3D%22%232f373d%22%20stroke-width%3D%22.56%22%20%2F%3E%3Cpath%20d%3D%22M14.64%2013.09L19.01%2012.00M14.64%2013.09L18.48%2013.44M14.64%2013.09L17.87%2010.98%20M13.90%2014.93L16.28%2018.75M13.90%2014.93L14.75%2018.69M13.90%2014.93L16.90%2017.35%20M11.91%2014.79L9.02%2018.24M11.91%2014.79L8.60%2016.77M11.91%2014.79L10.54%2018.40%20M11.43%2012.87L7.26%2011.18M11.43%2012.87L8.53%2010.33M11.43%2012.87L7.58%2012.67%20M13.12%2011.81L13.43%207.32M13.12%2011.81L14.63%208.27M13.12%2011.81L12.11%208.09%22%20fill%3D%22none%22%20stroke%3D%22%235d6870%22%20stroke-width%3D%22.32%22%20%2F%3E%3Cpath%20d%3D%22M13.00%2013.50L15.75%2013.31M13.00%2013.50L15.23%2015.12M13.00%2013.50L13.67%2016.17M13.00%2013.50L11.79%2015.97M13.00%2013.50L10.49%2014.62M13.00%2013.50L10.35%2012.74M13.00%2013.50L11.46%2011.22M13.00%2013.50L13.29%2010.76M13.00%2013.50L14.98%2011.59%22%20stroke%3D%22%232f373d%22%20stroke-width%3D%22.32%22%20fill%3D%22none%22%20%2F%3E%3Ccircle%20cx%3D%2215.75%22%20cy%3D%2213.31%22%20r%3D%220.51%22%20fill%3D%22%232f373d%22%20%2F%3E%3Ccircle%20cx%3D%2215.23%22%20cy%3D%2215.12%22%20r%3D%220.51%22%20fill%3D%22%232f373d%22%20%2F%3E%3Ccircle%20cx%3D%2213.67%22%20cy%3D%2216.17%22%20r%3D%220.51%22%20fill%3D%22%232f373d%22%20%2F%3E%3Ccircle%20cx%3D%2211.79%22%20cy%3D%2215.97%22%20r%3D%220.51%22%20fill%3D%22%232f373d%22%20%2F%3E%3Ccircle%20cx%3D%2210.49%22%20cy%3D%2214.62%22%20r%3D%220.51%22%20fill%3D%22%232f373d%22%20%2F%3E%3Ccircle%20cx%3D%2210.35%22%20cy%3D%2212.74%22%20r%3D%220.51%22%20fill%3D%22%232f373d%22%20%2F%3E%3Ccircle%20cx%3D%2211.46%22%20cy%3D%2211.22%22%20r%3D%220.51%22%20fill%3D%22%232f373d%22%20%2F%3E%3Ccircle%20cx%3D%2213.29%22%20cy%3D%2210.76%22%20r%3D%220.51%22%20fill%3D%22%232f373d%22%20%2F%3E%3Ccircle%20cx%3D%2214.98%22%20cy%3D%2211.59%22%20r%3D%220.51%22%20fill%3D%22%232f373d%22%20%2F%3E%3Ccircle%20cx%3D%2213%22%20cy%3D%2213.5%22%20r%3D%221.03%22%20fill%3D%22%232f373d%22%20%2F%3E%3C%2Fg%3E%0A%3Cg%20transform%3D%22translate%285%204%29%20scale%28.72%29%22%3E%3Cg%20transform%3D%22rotate%2832%2033%2012%29%22%20stroke%3D%22%232f373d%22%20stroke-width%3D%22.46%22%20fill%3D%22url%28%23petal-ink%29%22%3E%3Cpath%20d%3D%22M33%2022C29.4%2020.4%2026.6%2016.8%2026.5%2012.8C25.2%209.4%2026.4%206.5%2028.2%206.6C29.5%206.4%2030.5%207.4%2031.1%208.5C30.4%205.4%2031.6%203.5%2033.8%203.9C35.3%204.2%2036.1%206.6%2035.9%209.1C37.8%206.9%2039.8%208.1%2039.7%2010.4C41%2014.1%2038.2%2019.4%2035.5%2021.1L33%2022Z%22%20%2F%3E%3Cpath%20d%3D%22M28.2%207.3C27.9%2013%2029.6%2018.6%2033%2021.2M31.1%208.5C30%2013%2031.2%2017%2033%2021.2M34.6%205.3C36%2010.1%2034.7%2016.8%2033%2021.2M39.2%208.2C39.8%2013%2036.7%2018.6%2033.5%2021.3%22%20fill%3D%22none%22%20stroke%3D%22%235d6870%22%20stroke-width%3D%22.32%22%20%2F%3E%3Cpath%20d%3D%22M29%2019L31.1%2020.6L32.5%2023L33%2021.1L35%2022.2L36.6%2019.9L34.3%2021L33%2021.7Z%22%20fill%3D%22%235d6870%22%20stroke%3D%22none%22%20%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2378858e%22%20stroke-width%3D%22.2%22%3E%3Cpath%20d%3D%22M27.4%2011.7Q27.1%2015.9%2030.7%2019.1M28.7%2012.8Q28.7%2016.4%2031.4%2019.5M32%2010.5Q31.3%2014.9%2032.8%2018.8M33.4%208.3Q34.5%2013.4%2033.5%2018.9M37.9%2011Q37.6%2015.4%2034.8%2019.2M39.1%2012Q39.1%2015.4%2036.6%2017.9%22%20%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fg%3E%0A%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E");
 }
@@ -3048,7 +3050,7 @@ body.no-tokenCount #chat .mes[is_system="true"] .ch_name::after {
 #chat .mes .ch_name > .flex-container > .flex-container {
     --wg-name-fs: var(--wg-cell-font);
     --wg-name-ff: 'WG Cell Space', 'WG Cell Emoji', 'Noto Serif KR', 'Noto Serif CJK KR', 'Noto Serif CJK JP',
-        'Nanum Myeongjo', 'AppleMyungjo', 'Hiragino Mincho ProN', 'Songti SC', 'Batang', serif;
+        'Nanum Myeongjo', var(--wg-cjk-serif), serif;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     min-height: calc(var(--wg-pitch) * 2 + var(--wg-gap) + 2px);
