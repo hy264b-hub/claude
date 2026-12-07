@@ -2888,19 +2888,19 @@ body.hideChatAvatars #chat .mes {
     box-shadow: none !important;
     outline: none;
     background-color: var(--wg-paper);
-    /* 줄 한 칸을 타일 하나로 그려 반복합니다. 긴 반복 그라데이션은 고해상도 폰(갤럭시 등)에서
-       줄 간격이 소수점 픽셀이면 몇 줄씩 사라지거나 두꺼워집니다. */
+    /* 줄 한 칸을 타일 하나로 그려 반복합니다. 밑줄은 타일 가장자리가 아닌 가운데에 두고
+       타일을 반 칸 올려 놓습니다 — 폰 크롬이 편집창 안을 스크롤하며 타일을 픽셀에 맞춰
+       자를 때 가장자리의 밑줄이 잘려 사라지지 않게. 화면상 밑줄 위치는 그대로입니다. */
+    --wg-edit-half: calc(var(--wg-edit-lh) / 2);
     background-image: linear-gradient(to bottom,
-        transparent calc(100% - 1px),
-        var(--wg-print-faint) calc(100% - 1px));
+        transparent var(--wg-edit-half),
+        var(--wg-print-faint) var(--wg-edit-half) calc(var(--wg-edit-half) + 1px),
+        transparent calc(var(--wg-edit-half) + 1px));
     background-size: 100% var(--wg-edit-lh);
     background-repeat: repeat-y;
-    background-position: 0 12px;
+    background-position: 0 calc(11px + var(--wg-edit-lh) - var(--wg-edit-half));
     background-attachment: local;
     line-height: var(--wg-edit-lh);
-    /* 편집창 안에서 스크롤하지 않고 글 길이만큼 늘어나게 — 폰 크롬은 편집창 안을 스크롤하면
-       밑줄 배경을 다시 그리다 몇 줄씩 빠뜨립니다. 긴 글은 채팅 화면이 대신 스크롤됩니다. */
-    max-height: none;
     transition: border-color var(--animation-duration-2x) ease;
 }
 
@@ -2912,6 +2912,7 @@ body.hideChatAvatars #chat .mes {
 @supports (line-height: round(1.9em, 1px)) {
 #chat .mes .edit_textarea {
     --wg-edit-lh: round(1.9em, 1px);
+    --wg-edit-half: round(down, calc(var(--wg-edit-lh) / 2), 1px);
 }
 }
 
