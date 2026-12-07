@@ -2898,6 +2898,9 @@ body.hideChatAvatars #chat .mes {
     background-position: 0 12px;
     background-attachment: local;
     line-height: var(--wg-edit-lh);
+    /* 편집창 안에서 스크롤하지 않고 글 길이만큼 늘어나게 — 폰 크롬은 편집창 안을 스크롤하면
+       밑줄 배경을 다시 그리다 몇 줄씩 빠뜨립니다. 긴 글은 채팅 화면이 대신 스크롤됩니다. */
+    max-height: none;
     transition: border-color var(--animation-duration-2x) ease;
 }
 
