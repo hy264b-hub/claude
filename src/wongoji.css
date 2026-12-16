@@ -3161,3 +3161,42 @@ body.no-tokenCount #chat .mes[is_system="true"] .ch_name::after {
 #chat .mes .ch_name > .flex-container > :not(.flex-container, script, style, template) {
     grid-row: 13;
 }
+
+/* ======================================================================
+   영문 이름 세로 위치 — 글꼴의 높이 정보는 기기마다 다르게 읽혀서(폴드 등)
+   이름이 줄 위쪽으로 붙곤 합니다. 줄을 대문자 윗선~기준선으로 잘라 내고
+   남은 높이를 위아래에 반씩 채워, 어느 기기에서든 대문자가 줄 가운데에 오게 합니다.
+   줄 높이는 그대로 원고지 한 줄입니다.
+   ====================================================================== */
+@supports (text-box: trim-both cap alphabetic) {
+#chat .mes:is([ch_name*="a" i],
+    [ch_name*="b" i],
+    [ch_name*="c" i],
+    [ch_name*="d" i],
+    [ch_name*="e" i],
+    [ch_name*="f" i],
+    [ch_name*="g" i],
+    [ch_name*="h" i],
+    [ch_name*="i" i],
+    [ch_name*="j" i],
+    [ch_name*="k" i],
+    [ch_name*="l" i],
+    [ch_name*="m" i],
+    [ch_name*="n" i],
+    [ch_name*="o" i],
+    [ch_name*="p" i],
+    [ch_name*="q" i],
+    [ch_name*="r" i],
+    [ch_name*="s" i],
+    [ch_name*="t" i],
+    [ch_name*="u" i],
+    [ch_name*="v" i],
+    [ch_name*="w" i],
+    [ch_name*="x" i],
+    [ch_name*="y" i],
+    [ch_name*="z" i]) .ch_name > .flex-container > .flex-container > .name_text {
+    text-box: trim-both cap alphabetic;
+    padding-block: calc((var(--wg-pitch) - 1cap) / 2);
+    min-height: 0;
+}
+}
