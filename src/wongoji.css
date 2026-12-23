@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Nanum+Gothic:wght@400;700&family=Noto+Sans+KR:wght@400;700&display=swap');
+
 @import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Serif+KR:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
 
 /* ==========================================================================
@@ -2797,6 +2799,18 @@ body.hideChatAvatars #chat .mes {
       {
         "label": "기본 고딕 · 기기 글꼴",
         "value": "system-ui, -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif"
+      },
+      {
+        "label": "본고딕 · Noto Sans KR",
+        "value": "'Noto Sans KR', system-ui, sans-serif"
+      },
+      {
+        "label": "나눔고딕",
+        "value": "'Nanum Gothic', 'Noto Sans KR', sans-serif"
+      },
+      {
+        "label": "고운돋움",
+        "value": "'Gowun Dodum', 'Noto Sans KR', sans-serif"
       }
     ]
   },
