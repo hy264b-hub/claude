@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Nanum+Gothic:wght@400;700&family=Noto+Sans+KR:wght@400;700&display=swap');
-
 @import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Serif+KR:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
 
 /* ==========================================================================
@@ -23,35 +21,62 @@
 }
 
 :root {
-    /* 종이와 먹 — 흑백 */           /* 바탕 */          /* 원고지 종이 */     /* 유저 원고지 — 아주 옅은 청회색 */            /* 먹 */       /* 본문 */       /* 옅은 먹 */      /* 연필 */
+    /* 종이 — 바탕, 원고지, 유저 원고지(아주 옅은 청회색) */
+    --wg-desk: #ffffff;
+    --wg-paper: #ffffff;
+    --wg-paper-user: #f3f5f7;
 
-    /* 원고지 인쇄색 — 청회색 */          /* 칸 테두리 */           /* 청회색 바탕 (인용) */
+    /* 먹 — 제목·이름, 본문, 옅은 글씨, 더 옅은 글씨 */
+    --wg-ink: #1c1e21;
+    --wg-ink-body: #212327;
+    --wg-ink-soft: #5b636c;
+    --wg-ink-faint: #8d949b;
 
-    /* 패널(설정·캐릭터 목록·월드 인포 등)은 옅은 회색 */
+    /* 대사와 지문·속마음 */
+    --wg-quote: #3f5a74;
+    --wg-em: #6a6d72;
 
-    /* 밝은 바탕에서 쓰도록, 어두운 테마용 '흰색 반투명' 값을 먹색 반투명으로 바꿉니다.
-       (SillyTavern 기본 스타일이 비활성 글자 등에 이 값을 씁니다) */
-
-    /* 강조 */          /* “대사” — 청회색 */             /* *지문·속마음* — 옅은 먹 */
+    /* 원고지 인쇄색 — 청회색, 칸 테두리, 옅은 선, 인용 바탕 */
+    --wg-print: #6d7f91;
+    --wg-print-line: rgba(109, 127, 145, 0.55);
+    --wg-print-faint: rgba(109, 127, 145, 0.20);
+    --wg-wash: #e4e9ee;
 
     /* 폴라로이드 사진 필터. 흑백으로 보고 싶다면 grayscale(1) */
+    --wg-photo-filter: none;
 
     /* ── 폴라로이드 아래 글귀 ─────────────────────────────
        따옴표 안의 글자만 바꾸면 됩니다. 예) '春風秋雨', '그날의 기록'
        花樣年華 (화양연화) — 인생에서 가장 아름다운 한때
        雪泥鴻爪 (설니홍조) — 눈 위에 남은 기러기 발자국, 덧없는 삶의 흔적  */
-
+    --wg-caption-char: '花樣年華';
+    --wg-caption-user: '雪泥鴻爪';
 
     /* 띠 위 여백에 인쇄된 이름 (토큰 수가 뒤에 붙습니다) */
+    --wg-paper-label: '原稿用紙';
 
-    /* 서체 */   /* 한자가 있는 명조 */
+    /* 꾸밈 글자 — 책등 세로 표기, 글 끝 기호 */
+    --wg-spine-char: 'MANUSCRIPT \00B7  原稿';
+    --wg-spine-user: 'REPLY \00B7  答書';
+    --wg-endmark: '\25C7';
 
-    /* 본문: 글자 크기와 행간 */
-    /* 테마의 기본 글자 크기(Font Scale)는 0.8 — 본문은 그만큼 보정해 이전 크기를 유지합니다 */
+    /* 서체 — 웹 글꼴에 없는 글자(중국어 간체 등)는 기기에 이미 있는 명조로 씁니다 */
+    --wg-cjk-serif: 'AppleMyungjo', 'Hiragino Mincho ProN', 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', 'SimSun', 'Batang';
+    --wg-serif: 'Gowun Batang', 'Nanum Myeongjo', 'Noto Serif KR', var(--wg-cjk-serif), serif;
+    --wg-title: 'Nanum Myeongjo', 'Noto Serif KR', 'Gowun Batang', var(--wg-cjk-serif), serif;
+    --wg-hanja: 'Noto Serif KR', 'Nanum Myeongjo', var(--wg-cjk-serif), serif;
+    --wg-mono: 'IBM Plex Mono', 'D2Coding', ui-monospace, monospace;
+    --mainFontFamily: var(--wg-serif);
+    --monoFontFamily: var(--wg-mono);
+
+    /* 본문: 글자 크기, 행간, 좌우 여백
+       테마의 기본 글자 크기(Font Scale)는 0.8 — 본문은 그만큼 보정해 이전 크기를 유지합니다 */
     --wg-text: calc(var(--mainFontSize) * 1.21);
-    --wg-lh: calc(var(--wg-text) * 1.85);  /* 본문 좌우 여백 */
-
-    /* 꾸밈 글자 */
+    --wg-lh: calc(var(--wg-text) * 1.85);
+    --wg-measure: clamp(14px, 6%, 44px);
+    /* 테마 옵션의 본문 크기(%)까지 곱한 실제 본문 값 — 위의 두 값을 바꾸면 따라갑니다 */
+    --wg-body-text: calc(var(--wg-text) * var(--wg-body-scale, 100) / 100);
+    --wg-body-lh: calc(var(--wg-lh) * var(--wg-body-scale, 100) / 100);
 
     /* 머리 원고지 띠 */
     --wg-cell: 32px;              /* 칸 */
@@ -66,6 +91,20 @@
     /* 상단 메뉴 · 입력창 아이콘 */
     --topBarIconSize: calc(var(--mainFontSize) * 1.05);
     --bottomFormIconSize: calc(var(--mainFontSize) * 1.4);
+    --topBarBlockPadding: 22px;
+
+    /* 패널(설정·캐릭터 목록·월드 인포 등) — 옅은 회색 */
+    --wg-ui-wash: #f1f1f1;
+    --wg-ui-hover: #e8e8e8;
+    --wg-ui-line: #d4d4d4;
+
+    /* SillyTavern의 '흰색/검은색 반투명' 값은 어두운 테마용이라 먹색 반투명으로 바꿉니다 */
+    --white20a: rgba(28, 30, 33, 0.16);
+    --white30a: rgba(28, 30, 33, 0.38);
+    --white50a: rgba(28, 30, 33, 0.55);
+    --white70a: rgba(28, 30, 33, 0.7);
+    --black30a: rgba(28, 30, 33, 0.05);
+    --black50a: rgba(28, 30, 33, 0.08);
 }
 
 @media (max-width: 600px) {
@@ -100,6 +139,10 @@ body {
     -webkit-backdrop-filter: none;
     padding: 0 6px;
     scrollbar-color: rgba(28, 30, 33, 0.25) transparent;
+    /* 답변이 한 글자씩 늘 때 다른 메시지의 크기까지 다시 재지 않게 합니다(긴 채팅에서 가벼움) */
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
 }
 
 ::selection {
@@ -660,8 +703,18 @@ body.no-tokenCount #chat .mes .ch_name::after {
 
 #chat .mes .mes_text ul,
 #chat .mes .mes_text ol {
-    margin: 0;
+    margin: 0 0 0.95em;
     padding-left: 2em;
+}
+
+#chat .mes .mes_text li ul,
+#chat .mes .mes_text li ol {
+    margin: 0;
+}
+
+#chat .mes .mes_text > ul:last-child,
+#chat .mes .mes_text > ol:last-child {
+    margin-bottom: 0;
 }
 
 #chat .mes .mes_text code {
@@ -686,7 +739,20 @@ body.no-tokenCount #chat .mes .ch_name::after {
     border: 1px solid var(--wg-print-faint);
     border-radius: 6px;
     text-shadow: none;
+    line-height: 1.6;
 }
+
+/* 코드 색 — SillyTavern 기본값은 검은 바탕용이라 종이 위에서 읽히는 색으로 바꿉니다.
+   hsl로 적어 베이지·연하늘 빌드에서도 색 구분이 남고, 다크 빌드에서는 이 묶음을 빼고 기본값을 씁니다. */
+/* light-only:start */
+#chat .mes .mes_text .hljs-comment { color: var(--wg-ink-soft); }
+#chat .mes .mes_text :is(.hljs-tag, .hljs-punctuation, .hljs-operator, .hljs-subst) { color: inherit; opacity: 1; }
+#chat .mes .mes_text :is(.hljs-string, .hljs-addition, .hljs-code) { color: hsl(84 55% 27%); }
+#chat .mes .mes_text :is(.hljs-keyword, .hljs-type, .hljs-template-tag, .hljs-emphasis, .hljs-strong) { color: hsl(311 40% 39%); }
+#chat .mes .mes_text :is(.hljs-title, .hljs-attribute, .hljs-section) { color: hsl(204 49% 36%); }
+#chat .mes .mes_text :is(.hljs-number, .hljs-literal, .hljs-attr, .hljs-variable, .hljs-meta, .hljs-name, .hljs-selector-tag, .hljs-template-variable, .hljs-deletion, .hljs-bullet, .hljs-link, .hljs-symbol) { color: hsl(23 80% 35%); }
+#chat .mes .mes_text :is(.hljs-built_in, .hljs-quote, .hljs-regexp, .hljs-doctag) { color: hsl(168 43% 29%); }
+/* light-only:end */
 
 #chat .mes .mes_text img {
     border-radius: 2px;
@@ -703,12 +769,28 @@ body.no-tokenCount #chat .mes .ch_name::after {
 #chat .mes .mes_text td {
     border: 1px solid var(--wg-print-line);
     padding: 3px 10px;
+    overflow-wrap: break-word;
+}
+
+@media (max-width: 600px) {
+#chat .mes .mes_text th,
+#chat .mes .mes_text td {
+    padding: 3px 7px;
+    /* 두 글자 낱말은 지키되, 긴 단어나 주소가 든 표는 화면 폭 안에 들어가게 합니다 */
+    overflow-wrap: anywhere;
+    min-width: calc(2.1em + 15px);
+}
 }
 
 #chat .mes .mes_text a {
     color: var(--wg-ink);
     text-decoration-color: var(--wg-print);
     text-underline-offset: 4px;
+}
+
+/* 캐릭터 카드가 스스로 꾸민 링크 버튼은 건드리지 않도록 약한 선택자로 둡니다 */
+.mes_text a {
+    text-decoration-line: underline;
 }
 
 #chat .mes .mes_text:has(.edit_textarea) {
@@ -836,6 +918,7 @@ body.no-tokenCount #chat .mes .ch_name::after {
     margin: 0;
     min-width: 0;
     height: auto;
+    opacity: 0.75;
 }
 
 #chat .mes .mes_text::before {
@@ -992,6 +1075,7 @@ body.no-tokenCount #chat .mes .ch_name::after {
 }
 
 #send_textarea {
+    min-height: calc(var(--wg-lh) + 16px);
     font-family: var(--wg-serif);
     font-size: var(--wg-text);
     line-height: 1.75;
@@ -2494,8 +2578,8 @@ body.hideChatAvatars #chat .mes {
 }
 
 #chat .mes .mes_text {
-    --wg-text: calc(var(--mainFontSize) * 1.21 * var(--wg-body-scale, 100) / 100);
-    --wg-lh: calc(var(--wg-text) * 1.85);
+    --wg-text: var(--wg-body-text);
+    --wg-lh: var(--wg-body-lh);
     font-size: var(--wg-text);
     line-height: var(--wg-lh);
     font-family: var(--wg-body-font, var(--wg-serif)), var(--wg-cjk-serif), serif;
@@ -2713,18 +2797,6 @@ body.hideChatAvatars #chat .mes {
       {
         "label": "기본 고딕 · 기기 글꼴",
         "value": "system-ui, -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif"
-      },
-      {
-        "label": "본고딕 · Noto Sans KR",
-        "value": "'Noto Sans KR', system-ui, sans-serif"
-      },
-      {
-        "label": "나눔고딕",
-        "value": "'Nanum Gothic', 'Noto Sans KR', sans-serif"
-      },
-      {
-        "label": "고운돋움",
-        "value": "'Gowun Dodum', 'Noto Sans KR', sans-serif"
       }
     ]
   },
@@ -2745,43 +2817,6 @@ body.hideChatAvatars #chat .mes {
     ]
   }
 ];
-    --wg-desk: #ffffff;
-    --wg-paper: #ffffff;
-    --wg-paper-user: #f3f5f7;
-    --wg-ink: #1c1e21;
-    --wg-ink-body: #212327;
-    --wg-ink-soft: #5b636c;
-    --wg-ink-faint: #8d949b;
-    --wg-print: #6d7f91;
-    --wg-print-line: rgba(109, 127, 145, 0.55);
-    --wg-print-faint: rgba(109, 127, 145, 0.20);
-    --wg-wash: #e4e9ee;
-    --wg-ui-wash: #f1f1f1;
-    --wg-ui-hover: #e8e8e8;
-    --wg-ui-line: #d4d4d4;
-    --white20a: rgba(28, 30, 33, 0.16);
-    --white30a: rgba(28, 30, 33, 0.38);
-    --white50a: rgba(28, 30, 33, 0.55);
-    --white70a: rgba(28, 30, 33, 0.7);
-    --wg-quote: #3f5a74;
-    --wg-em: #6a6d72;
-    --wg-photo-filter: none;
-    --wg-caption-char: '花樣年華';
-    --wg-caption-user: '雪泥鴻爪';
-    --wg-paper-label: '原稿用紙';
-    /* 웹 글꼴에 없는 글자(중국어 간체 등)는 기기에 이미 있는 명조로 — 내려받는 글꼴 없음 */
-    --wg-cjk-serif: 'AppleMyungjo', 'Hiragino Mincho ProN', 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', 'SimSun', 'Batang';
-    --wg-serif: 'Gowun Batang', 'Nanum Myeongjo', 'Noto Serif KR', var(--wg-cjk-serif), serif;
-    --wg-title: 'Nanum Myeongjo', 'Noto Serif KR', 'Gowun Batang', var(--wg-cjk-serif), serif;
-    --wg-hanja: 'Noto Serif KR', 'Nanum Myeongjo', var(--wg-cjk-serif), serif;
-    --wg-mono: 'IBM Plex Mono', 'D2Coding', ui-monospace, monospace;
-    --wg-measure: clamp(14px, 6%, 44px);
-    --wg-spine-char: 'MANUSCRIPT \00B7  原稿';
-    --wg-spine-user: 'REPLY \00B7  答書';
-    --wg-endmark: '\25C7';
-    --topBarBlockPadding: 22px;
-    --mainFontFamily: var(--wg-serif);
-    --monoFontFamily: var(--wg-mono);
     --wg-ornament-motif: mixed;
 }
 
@@ -3200,3 +3235,125 @@ body.no-tokenCount #chat .mes[is_system="true"] .ch_name::after {
     min-height: 0;
 }
 }
+
+/* ======================================================================
+   빠져 있던 곳 채우기 — 첨부, 생각 편집창, 시작 화면 안내, 패널 글씨와 버튼
+   ====================================================================== */
+
+/* 첨부한 사진·파일을 본문 폭에 맞추고 본문과 띄웁니다 */
+#chat .mes .mes_media_wrapper:not(:empty),
+#chat .mes .mes_file_wrapper:not(:empty) {
+    margin: 12px var(--wg-ext-r) 0 var(--wg-ext-l);
+}
+
+/* 생각(추론) 편집창 */
+#chat .mes .reasoning_edit_textarea {
+    background-color: var(--wg-paper);
+    color: var(--wg-ink);
+    border: 1px solid var(--wg-ui-line);
+}
+
+#chat .mes .mes_reasoning_actions .edit_button {
+    background: var(--wg-paper);
+    border: 1px solid var(--wg-ui-line);
+    filter: none;
+}
+
+/* 작은 시스템 안내(시작 화면 등)에는 원고지 머리를 붙이지 않습니다 */
+#chat .mes.smallSysMes {
+    --wg-action-clearance: 0px;
+}
+
+#chat .mes.smallSysMes .mesAvatarWrapper,
+#chat .mes.smallSysMes:not(:has(.edit_textarea)) .ch_name,
+#chat .mes.smallSysMes .mesIDDisplay {
+    display: none;
+}
+
+#chat .mes.smallSysMes::before,
+#chat .mes.smallSysMes::after,
+#chat .mes.smallSysMes .mes_text::before,
+#chat .mes.smallSysMes .mes_text::after,
+#chat .mes.smallSysMes .mes_block::before,
+#chat .mes.smallSysMes .mes_block::after {
+    content: none;
+}
+
+#chat .mes.smallSysMes .mes_text > p:first-child::first-letter {
+    float: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    color: inherit;
+    font: inherit;
+    line-height: inherit;
+}
+
+/* 패널의 작은 글씨 — SillyTavern이 한 번 더 흐리게 하는 것을 막습니다 */
+.drawer-content small,
+.drawer-content .text_muted,
+dialog small,
+#floatingPrompt small,
+#world_popup_entries_list label.checkbox > span {
+    opacity: 1;
+}
+
+.drawer-content code,
+.popup code {
+    background-color: var(--wg-ui-wash);
+    color: var(--wg-ink);
+}
+
+#AdvancedFormatting .disabled {
+    filter: none;
+    opacity: 0.55;
+}
+
+/* 팝업 뒤의 어두운 막은 그대로 — hsl로 적어야 다크 빌드에서 뒤집히지 않습니다 */
+.popup[open]::backdrop {
+    background-color: hsl(0 0% 0% / 0.3) !important;
+}
+
+#bulk_tag_shadow_popup {
+    background-color: hsl(0 0% 0% / 0.3);
+}
+
+/* 붉은 버튼의 글씨, 배경 그림의 이름 — 어느 판에서나 흰 글씨 */
+.menu_button.redWarningBG,
+.menu_button.red_button,
+.menu_button.popup-button-ok,
+#dialogue_del_mes_ok,
+#bulk_tag_popup_reset,
+#bulk_tag_popup_remove_mutual,
+#Backgrounds .BGSampleTitle {
+    color: var(--white100);
+}
+
+.menu_button:is(.redWarningBG, .red_button, .popup-button-ok, #bulk_tag_popup_reset, #bulk_tag_popup_remove_mutual):not(.disabled):not([disabled]):is(:hover, :focus-visible),
+#dialogue_del_mes_ok {
+    background-color: hsl(0 50% 37%);
+}
+
+/* 채팅 기록에서 지금 채팅 */
+.select_chat_block[highlight],
+.swipe_picker_block[highlight] {
+    background-color: var(--wg-wash);
+}
+
+/* 슬래시 명령 자동완성 — 글자색은 밝은 판에서만 바꿉니다(다크는 기본값이 잘 읽힙니다) */
+body[data-stscript-style="theme"] {
+    --ac-style-color-selectedBackground: var(--wg-wash);
+}
+
+/* light-only:start */
+body[data-stscript-style="theme"] {
+    --ac-style-color-argName: hsl(236 77% 28%);
+    --ac-style-color-type: hsl(201 35% 38%);
+    --ac-style-color-cmd: hsl(44 45% 31%);
+    --ac-style-color-symbol: hsl(219 44% 40%);
+    --ac-style-color-string: hsl(4 71% 32%);
+    --ac-style-color-variable: hsl(236 77% 28%);
+}
+/* light-only:end */

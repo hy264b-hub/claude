@@ -1,9 +1,8 @@
 // src/wongoji.css 를 테마 JSON 의 custom_css 로 묶어 themes/ 에 내보냅니다.
 // 사용법: node scripts/build.mjs
 //
-// White · Black 은 테마 이름(= 파일 이름) 끝에 버전(v1.01)을 붙입니다. 버전은 판마다 따로이고,
+// 네 판 모두 테마 이름(= 파일 이름) 끝에 버전(v1.01)을 붙입니다. 버전은 판마다 따로이고,
 // 내용이 바뀐 판만 0.01 올라갑니다. 바뀌지 않은 판은 이름도 파일도 그대로 둡니다.
-// Beige · Sky 는 버전 없이 고정된 이름으로 씁니다.
 // SillyTavern 은 이미 있는 이름의 테마를 가져오지 않으므로, 버전이 오르면 새 이름으로 가져올 수 있습니다.
 import { readFile, writeFile, readdir, unlink } from 'node:fs/promises';
 import { darkCss, darkColor, mapCss, mapColor } from './dark.mjs';
@@ -57,16 +56,18 @@ const theme = {
 // 다크 버전 — 같은 테마에서 색만 바꿉니다
 const COLOR_KEYS = ['main_text_color', 'italics_text_color', 'underline_text_color', 'quote_text_color',
     'blur_tint_color', 'chat_tint_color', 'user_mes_blur_tint_color', 'bot_mes_blur_tint_color', 'border_color'];
+// 맨 위 :root 의 선언 값을 그 자리에서 바꿉니다(끝에 덧쓰면 사용자가 위에서 고친 값이 먹지 않습니다)
+const setVar = (css, name, value) => {
+    const re = new RegExp(`^(    --${name}: )[^;]+;`, 'gm');
+    if (css.match(re)?.length !== 1) throw new Error(`--${name} 선언이 하나가 아닙니다`);
+    return css.replace(re, (_, head) => `${head}${value};`);
+};
 // 다크 전용 보정 — 본문 글씨는 장식보다 한 단계 밝게
-const DARK_EXTRA = `
-/* Dark edition — 본문 글씨 밝기 */
-:root {
-    --wg-ink-body: #c6c8cd;
-    --wg-em: #8c9095;
-    --wg-quote: #86a3c0;
-}
-`;
-const dark = { ...theme, name: 'Black', custom_css: darkCss(css) + DARK_EXTRA };
+const DARK_VARS = { 'wg-ink-body': '#c6c8cd', 'wg-em': '#8c9095', 'wg-quote': '#86a3c0' };
+// 밝은 판에서만 쓰는 묶음은 다크에서 뺍니다
+const dropLightOnly = css => css.replace(/\/\* light-only:start \*\/[\s\S]*?\/\* light-only:end \*\/\n?/g, '');
+const dark = { ...theme, name: 'Black' };
+dark.custom_css = Object.entries(DARK_VARS).reduce((c, [k, v]) => setVar(c, k, v), darkCss(dropLightOnly(css)));
 for (const k of COLOR_KEYS) dark[k] = darkColor(theme[k]);
 dark.main_text_color = 'rgba(198, 200, 205, 1)';
 dark.italics_text_color = 'rgba(140, 144, 149, 1)';
@@ -80,7 +81,7 @@ const tinted = Object.entries({ Beige: TINTS.beige, Sky: TINTS.sky }).map(([labe
     if (opts.quote) {
         // 대사 색만 따로 한 단계 진하게
         const [r, g, b] = opts.quote;
-        t.custom_css += `\n/* ${label} — 대사 색 */\n:root {\n    --wg-quote: rgb(${r}, ${g}, ${b});\n}\n`;
+        t.custom_css = setVar(t.custom_css, 'wg-quote', `rgb(${r}, ${g}, ${b})`);
         t.quote_text_color = `rgba(${r}, ${g}, ${b}, 1)`;
     }
     return t;
