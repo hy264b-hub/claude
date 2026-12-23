@@ -3314,8 +3314,7 @@ dialog small,
     opacity: 1;
 }
 
-.drawer-content code,
-.popup code {
+code {
     background-color: var(--wg-ui-wash);
     color: var(--wg-ink);
 }
@@ -3348,6 +3347,38 @@ dialog small,
 .menu_button:is(.redWarningBG, .red_button, .popup-button-ok, #bulk_tag_popup_reset, #bulk_tag_popup_remove_mutual):not(.disabled):not([disabled]):is(:hover, :focus-visible),
 #dialogue_del_mes_ok {
     background-color: hsl(0 50% 37%);
+}
+
+/* 고르는 목록(월드 인포 선택 등) — SillyTavern은 안 고른 항목에 검은 바탕을 깔아 먹색 글씨가 묻힙니다 */
+select option,
+select optgroup,
+select option:not(:checked) {
+    background-color: var(--wg-paper);
+    color: var(--wg-ink);
+}
+
+select option:checked {
+    background-color: rgba(109, 127, 145, 0.3);
+    color: var(--wg-ink);
+}
+
+select option[disabled]:not(:checked) {
+    color: var(--wg-ink-faint);
+}
+
+/* 캐릭터를 길게 누르면 뜨는 메뉴, 페르소나 추가 버튼 */
+#character_context_menu {
+    background-color: var(--wg-paper);
+    border-color: var(--wg-ui-line);
+}
+
+#character_context_menu ul li button {
+    color: var(--wg-ink);
+}
+
+#user_avatar_block .avatar_upload {
+    background: var(--wg-ui-wash);
+    color: var(--wg-ink);
 }
 
 /* 채팅 기록에서 지금 채팅 */
